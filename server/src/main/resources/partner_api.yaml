@@ -1,0 +1,353 @@
+openapi: 3.0.3
+info:
+  title: Partner Management API
+  description: API zur Verwaltung von Partnern und Rollen.
+  version: 1.0.0
+servers:
+  - url: /v1
+    description: Version 1 der API
+
+paths:
+  /partners:
+    post:
+      summary: Partner anlegen
+      operationId: createPartner
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Partner"
+      responses:
+        "201":
+          description: Partner erfolgreich erstellt
+        "400":
+          $ref: "#/components/responses/BadRequest"
+    get:
+      summary: Liste aller Partner abrufen
+      operationId: listPartners
+      responses:
+        "200":
+          description: Erfolgreiche Antwort
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Partner"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /partners/{id}:
+    get:
+      summary: Details eines Partners abrufen
+      operationId: getPartner
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Erfolgreiche Antwort
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Partner"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      summary: Partnerdaten vollständig aktualisieren
+      operationId: updatePartner
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Partner"
+      responses:
+        "200":
+          description: Partner erfolgreich aktualisiert
+        "400":
+          $ref: "#/components/responses/BadRequest"
+    patch:
+      summary: Partnerdaten teilweise aktualisieren
+      operationId: patchPartner
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Partner erfolgreich aktualisiert
+        "400":
+          $ref: "#/components/responses/BadRequest"
+    delete:
+      summary: Partner löschen
+      operationId: deletePartner
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Partner erfolgreich gelöscht
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /partners/{id}/roles:
+    get:
+      summary: Rollen eines Partners abrufen
+      operationId: getPartnerRoles
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Erfolgreiche Antwort
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Role"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    post:
+      summary: Rolle zu einem Partner hinzufügen
+      operationId: addRoleToPartner
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PartnerRoleAssignment"
+      responses:
+        "204":
+          description: Rolle erfolgreich hinzugefügt
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /partners/{id}/roles/{roleId}:
+    delete:
+      summary: Rolle von einem Partner entfernen
+      operationId: removeRoleFromPartner
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: roleId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Rolle erfolgreich entfernt
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /roles:
+    post:
+      summary: Rolle anlegen
+      operationId: createRole
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Role"
+      responses:
+        "201":
+          description: Rolle erfolgreich erstellt
+        "400":
+          $ref: "#/components/responses/BadRequest"
+    get:
+      summary: Liste aller Rollen abrufen
+      operationId: listRoles
+      responses:
+        "200":
+          description: Erfolgreiche Antwort
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Role"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /roles/{id}:
+    get:
+      summary: Details einer Rolle abrufen
+      operationId: getRole
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Erfolgreiche Antwort
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Role"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      summary: Rollendaten vollständig aktualisieren
+      operationId: updateRole
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Role"
+      responses:
+        "200":
+          description: Rolle erfolgreich aktualisiert
+        "400":
+          $ref: "#/components/responses/BadRequest"
+    patch:
+      summary: Rollendaten teilweise aktualisieren
+      operationId: patchRole
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Rolle erfolgreich aktualisiert
+        "400":
+          $ref: "#/components/responses/BadRequest"
+    delete:
+      summary: Rolle löschen
+      operationId: deleteRole
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Rolle erfolgreich gelöscht
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+components:
+  schemas:
+    Partner:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        address:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - name
+        - email
+    Role:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+      required:
+        - name
+        - description
+    PartnerRoleAssignment:
+      type: object
+      properties:
+        roleId:
+          type: string
+      required:
+        - roleId
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+        details:
+          type: array
+          items:
+            type: string
+
+  responses:
+    BadRequest:
+      description: Ungültige Anfrage
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: Ressource nicht gefunden
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
